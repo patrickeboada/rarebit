@@ -1,0 +1,17 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+# outputs of the quick start (toy/) and of runs started in the repository folder
+toy/
+data/
+!project/data/
+datasets/
+runs/
+# outputs of the rare-type demo
+examples/rare_type_demo/demo/
+# figures drawn by project/src/figures.py
+project/figures/
+# local copies of the benchmark datasets, never committed
+benchmark_data/

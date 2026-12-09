@@ -1,0 +1,30 @@
+{
+ "_doc": "Quick start on the synthetic data from `rarebit toy --output toy/toy.h5ad` (a few minutes on a CPU; the MLP members add a few more). device auto trains on a CUDA GPU when PyTorch can use one, else on the CPU.",
+ "prepare": {
+  "input": "toy/toy.h5ad",
+  "output_dir": "toy/dataset",
+  "label_key": "cell_type",
+  "donor_key": "donor",
+  "parents": "toy/toy_parents.json",
+  "markers": "toy/toy_markers.json"
+ },
+ "output_dir": "toy/runs",
+ "train": {
+  "device": "auto",
+  "epochs": 10,
+  "gene_budget": 150,
+  "batch_size": 256,
+  "flags": [
+   "--no-stress",
+   "--reduced-comparators"
+  ]
+ },
+ "library": {
+  "base": [],
+  "balanced": [
+   "--class-balance-mode",
+   "effective_number"
+  ]
+ },
+ "max_steps": 20
+}

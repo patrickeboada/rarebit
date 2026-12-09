@@ -1,0 +1,84 @@
+{
+ "macro_f1": {
+  "n": 11,
+  "mean": 0.0024288592634494695,
+  "higher": 7,
+  "lower": 3,
+  "max_abs": 0.00844077000801402,
+  "sign_p": 0.34375,
+  "differences": {
+   "g2_nb_noise00_s21": -0.0009231481496229099,
+   "g2_nb_noise00_s22": 0.0009157670999658807,
+   "g2_lnzi_noise00_s21": 0.0016998662384754004,
+   "g2_lnzi_noise00_s22": -0.0009353573508175117,
+   "g2_nb_noise20_s21": 0.007120952400249347,
+   "g2_lnzi_noise20_s21": 0.00844077000801402,
+   "sim_clean_5501": 0.0,
+   "sim_overlap_noise_5501": 0.0025781106227641404,
+   "lake_epithelial": 0.006358784304471787,
+   "lake_endothelial": -2.8011864553034727e-05,
+   "xu2023_kidney": 0.0014897185889970466
+  },
+  "wording": "no measurable contribution to accuracy"
+ },
+ "rare_f1": {
+  "n": 11,
+  "mean": 0.005324567125044407,
+  "higher": 7,
+  "lower": 3,
+  "max_abs": 0.028065684315684347,
+  "sign_p": 0.34375,
+  "differences": {
+   "g2_nb_noise00_s21": -0.002861804620325259,
+   "g2_nb_noise00_s22": 0.0013344260917076411,
+   "g2_lnzi_noise00_s21": 0.004628919236867812,
+   "g2_lnzi_noise00_s22": -0.0071428571428572285,
+   "g2_nb_noise20_s21": 0.020947175264591555,
+   "g2_lnzi_noise20_s21": 0.028065684315684347,
+   "sim_clean_5501": 0.0,
+   "sim_overlap_noise_5501": 0.004227449093599622,
+   "lake_epithelial": 0.007018225611892803,
+   "lake_endothelial": -0.0015193807372448909,
+   "xu2023_kidney": 0.003872401261572067
+  },
+  "wording": "no measurable contribution to accuracy"
+ },
+ "donor_macro_f1 (reported)": {
+  "n": 11,
+  "mean": 0.0035748575753873054,
+  "higher": 8,
+  "lower": 2,
+  "max_abs": 0.01986448261538698,
+  "sign_p": 0.109375,
+  "differences": {
+   "g2_nb_noise00_s21": -0.0011171159234244499,
+   "g2_nb_noise00_s22": 0.0005477786024264963,
+   "g2_lnzi_noise00_s21": 0.0015248563997332099,
+   "g2_lnzi_noise00_s22": 7.526524735501638e-05,
+   "g2_nb_noise20_s21": 0.011145782982046604,
+   "g2_lnzi_noise20_s21": 0.01986448261538698,
+   "sim_clean_5501": 0.0,
+   "sim_overlap_noise_5501": 0.0026781280576692046,
+   "lake_epithelial": 0.005108095908463728,
+   "lake_endothelial": -0.0005100120511305484,
+   "xu2023_kidney": 6.171490734119267e-06
+  },
+  "wording": "no measurable contribution to accuracy"
+ },
+ "ifnb_macro_f1 (reported, no wording)": {
+  "n": 4,
+  "mean": 0.0013780624065686808,
+  "higher": 3,
+  "lower": 0,
+  "max_abs": 0.0024658086182085537,
+  "sign_p": 0.25,
+  "differences": {
+   "ifnb_clean": 0.0019256346633814703,
+   "ifnb_uni20": 0.0,
+   "ifnb_nbr20": 0.0024658086182085537,
+   "ifnb_markers": 0.0011208063446846994
+  },
+  "wording": "no measurable contribution to accuracy"
+ },
+ "sets_dropped_by_gate": []
+}

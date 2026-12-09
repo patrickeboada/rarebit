@@ -1,0 +1,28 @@
+{
+ "_doc": "The rare-type demo (examples/rare_type_demo): prepare demo/data.h5ad, train one configuration on the CPU with the type 'unseen' left out (the README's numbers come from CPU runs; device auto or gpu trains on a GPU, with slightly different numbers), add the MLP members and select the library. Run from examples/rare_type_demo after `python simulate.py`.",
+ "prepare": {
+  "input": "demo/data.h5ad",
+  "output_dir": "demo/dataset",
+  "label_key": "cell_type",
+  "donor_key": "donor",
+  "parents": "demo/parents.json",
+  "markers": "demo/markers.json"
+ },
+ "output_dir": "demo/runs",
+ "train": {
+  "device": "cpu",
+  "epochs": 30,
+  "gene_budget": 200,
+  "batch_size": 256,
+  "flags": [
+   "--no-stress",
+   "--reduced-comparators",
+   "--withheld-class",
+   "unseen"
+  ]
+ },
+ "library": {
+  "base": []
+ },
+ "max_steps": 20
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "setting": "citeseq_clean",
+  "part": "B",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/citeseq_clean",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": null
+ },
+ {
+  "setting": "citeseq_noise20",
+  "part": "B",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/citeseq_noise20",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": null
+ }
+]

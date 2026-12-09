@@ -1,0 +1,35 @@
+{
+ "rule_levels": [
+  10,
+  5,
+  2
+ ],
+ "parts": {
+  "S1": {
+   "value": -0.0008985063733820933,
+   "needed": 0.02,
+   "met": false
+  },
+  "S2": {
+   "values": {
+    "2": -0.001685334623723278,
+    "5": -0.001519868492345533,
+    "10": 0.0005096839959225311
+   },
+   "needed": "each > 0",
+   "met": false
+  },
+  "S3": {
+   "mean": 4.417559683859521e-05,
+   "minimum": -0.0005610408495425601,
+   "needed": "mean >= -0.005 and each >= -0.010",
+   "met": true
+  }
+ },
+ "wording": "semi-supervised training did not raise rare-type recall enough",
+ "failing": [
+  "S1",
+  "S2"
+ ],
+ "level1_mean_gain": -0.0025309506645651847
+}

@@ -1,0 +1,11 @@
+group,state,markers,mean_difference,markers_higher_in_called
+jasmine,FAP (Pi16+),10,0.4723525778179637,10
+jasmine,"Fibroblast, Lsamp+",10,0.020962372567191842,9
+jasmine,Hhip+ Bmp5+,10,0.10806045890412493,9
+jasmine,MSC (Tnfaip6+),10,0.2731152160300564,9
+jasmine,Rxfp1+,10,0.25143761352189536,10
+atlas_heldout_reference,FAP (Pi16+),10,0.27719717203329286,10
+atlas_heldout_reference,"Fibroblast, Lsamp+",10,0.1083389639462042,10
+atlas_heldout_reference,Hhip+ Bmp5+,10,0.2504183890511244,10
+atlas_heldout_reference,MSC (Tnfaip6+),10,0.19979814718521968,10
+atlas_heldout_reference,Rxfp1+,10,0.22612201894485473,10

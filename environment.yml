@@ -1,0 +1,24 @@
+# The versions the package's tests were run with (Linux x86-64, conda-forge). conda picks the matching CPU or CUDA
+# build of PyTorch 2.5.1 for your machine.
+#   conda env create -f environment.yml && conda activate rarebit_env
+name: rarebit_env
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10.20
+  - numpy=2.2.6
+  - pandas=2.3.3
+  - scipy=1.15.2
+  - scikit-learn=1.7.2
+  - pytorch=2.5.1
+  - anndata=0.11.4
+  - scanpy=1.11.5
+  - h5py=3.15.1
+  - pytest=9.0.3
+  - matplotlib   # the course notebook (project/), not pinned
+  - nbconvert
+  - ipykernel
+  - pip
+  - pip:
+      - -e .

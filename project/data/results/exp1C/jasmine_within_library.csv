@@ -1,0 +1,36 @@
+group,cells,state,called,other,summarized,mean_difference,markers_higher_in_called
+stromal prep (URSt_1+URSt_2),5986,FAP (Pi16+),79,5907,True,0.3747315457095529,10.0
+stromal prep (URSt_1+URSt_2),5986,"Fibroblast, Lsamp+",4146,1840,True,0.014280002726567256,8.0
+stromal prep (URSt_1+URSt_2),5986,Hhip+ Bmp5+,1433,4553,True,0.10093393327160653,8.0
+stromal prep (URSt_1+URSt_2),5986,MSC (Tnfaip6+),6,5980,False,,
+stromal prep (URSt_1+URSt_2),5986,Rxfp1+,322,5664,True,0.25976407604309226,10.0
+whole urethra (UR_1+UR_2),404,FAP (Pi16+),291,113,True,0.3157345740960375,10.0
+whole urethra (UR_1+UR_2),404,"Fibroblast, Lsamp+",89,315,True,0.026131621187800956,5.0
+whole urethra (UR_1+UR_2),404,Hhip+ Bmp5+,1,403,False,,
+whole urethra (UR_1+UR_2),404,MSC (Tnfaip6+),14,390,False,,
+whole urethra (UR_1+UR_2),404,Rxfp1+,9,395,False,,
+URSt_1,2050,FAP (Pi16+),53,1997,True,0.41117525344620703,10.0
+URSt_1,2050,"Fibroblast, Lsamp+",1410,640,True,0.017187499999999998,6.0
+URSt_1,2050,Hhip+ Bmp5+,416,1634,True,0.08079159212880144,9.0
+URSt_1,2050,MSC (Tnfaip6+),2,2048,False,,
+URSt_1,2050,Rxfp1+,169,1881,True,0.29514075667921824,10.0
+URSt_2,3936,FAP (Pi16+),26,3910,True,0.2968994688176274,10.0
+URSt_2,3936,"Fibroblast, Lsamp+",2736,1200,True,0.012352339181286545,6.0
+URSt_2,3936,Hhip+ Bmp5+,1017,2919,True,0.10798420681912117,9.0
+URSt_2,3936,MSC (Tnfaip6+),4,3932,False,,
+URSt_2,3936,Rxfp1+,153,3783,True,0.21842142090777625,10.0
+UR_1,186,FAP (Pi16+),140,46,True,0.29546583850931674,10.0
+UR_1,186,"Fibroblast, Lsamp+",40,146,True,0.0192123287671233,6.0
+UR_1,186,Hhip+ Bmp5+,1,185,False,,
+UR_1,186,MSC (Tnfaip6+),4,182,False,,
+UR_1,186,Rxfp1+,1,185,False,,
+UR_2,218,FAP (Pi16+),151,67,True,0.3302362360383513,10.0
+UR_2,218,"Fibroblast, Lsamp+",49,169,True,0.03132471923680715,4.0
+UR_2,218,Hhip+ Bmp5+,0,218,False,,
+UR_2,218,MSC (Tnfaip6+),10,208,False,,
+UR_2,218,Rxfp1+,8,210,False,,
+epithelial prep (UREpi_1+UREpi_2),18,FAP (Pi16+),0,18,False,,
+epithelial prep (UREpi_1+UREpi_2),18,"Fibroblast, Lsamp+",15,3,False,,
+epithelial prep (UREpi_1+UREpi_2),18,Hhip+ Bmp5+,2,16,False,,
+epithelial prep (UREpi_1+UREpi_2),18,MSC (Tnfaip6+),0,18,False,,
+epithelial prep (UREpi_1+UREpi_2),18,Rxfp1+,1,17,False,,

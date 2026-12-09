@@ -1,0 +1,11 @@
+group,state,markers,mean_difference,markers_higher_in_called
+scmuscle,FAP (Pi16+),10,0.14349479423649494,9
+scmuscle,"Fibroblast, Lsamp+",10,0.020515828410274918,5
+scmuscle,Hhip+ Bmp5+,10,-0.018773810454528538,6
+scmuscle,MSC (Tnfaip6+),10,0.1752796970185484,10
+scmuscle,Rxfp1+,10,-0.07645656544907463,1
+atlas_heldout_reference,FAP (Pi16+),10,0.2750735461603221,10
+atlas_heldout_reference,"Fibroblast, Lsamp+",10,0.10409909998857932,10
+atlas_heldout_reference,Hhip+ Bmp5+,10,0.2457863061561393,10
+atlas_heldout_reference,MSC (Tnfaip6+),10,0.2023182294581633,10
+atlas_heldout_reference,Rxfp1+,10,0.22435634310390168,10

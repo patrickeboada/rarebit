@@ -1,0 +1,184 @@
+{
+ "started": "2026-11-29 16:46:55 PST",
+ "runs": {
+  "clean": {
+   "set": "citeseq_clean",
+   "fold": "fold_05",
+   "test_donors": [
+    "P1"
+   ],
+   "selected_members": {
+    "V00:e8gate": 1
+   },
+   "library_check": {
+    "cells": 5126,
+    "temperature": 1.0472941228206265,
+    "temperature_stored": 1.0472941228206265,
+    "same_prediction": 5126,
+    "same_released_label": 5126,
+    "same_resolution": 5126,
+    "max_abs_probability_difference": 1.1102230246251565e-16
+   },
+   "refit": [
+    {
+     "family": "e8gate",
+     "seed": 2718,
+     "best_epoch": 5,
+     "seconds": 1.4,
+     "bit_identical_all_cells": true,
+     "max_abs_difference_all_cells": 0.0,
+     "max_abs_difference_cpu_vs_stored_test": 9.5367431640625e-07,
+     "same_top_class_cpu_vs_stored_test": 5126
+    },
+    {
+     "family": "e8gate",
+     "seed": 16180,
+     "best_epoch": 8,
+     "seconds": 0.7,
+     "bit_identical_all_cells": true,
+     "max_abs_difference_all_cells": 0.0,
+     "max_abs_difference_cpu_vs_stored_test": 9.5367431640625e-07,
+     "same_top_class_cpu_vs_stored_test": 5126
+    },
+    {
+     "family": "e8gate",
+     "seed": 31415,
+     "best_epoch": 8,
+     "seconds": 0.7,
+     "bit_identical_all_cells": true,
+     "max_abs_difference_all_cells": 0.0,
+     "max_abs_difference_cpu_vs_stored_test": 1.0132789611816406e-06,
+     "same_top_class_cpu_vs_stored_test": 5126
+    },
+    {
+     "family": "e8gate",
+     "seed": 27182,
+     "best_epoch": 5,
+     "seconds": 0.6,
+     "bit_identical_all_cells": true,
+     "max_abs_difference_all_cells": 0.0,
+     "max_abs_difference_cpu_vs_stored_test": 9.238719940185547e-07,
+     "same_top_class_cpu_vs_stored_test": 5126
+    },
+    {
+     "family": "e8gate",
+     "seed": 14142,
+     "best_epoch": 6,
+     "seconds": 0.7,
+     "bit_identical_all_cells": true,
+     "max_abs_difference_all_cells": 0.0,
+     "max_abs_difference_cpu_vs_stored_test": 9.5367431640625e-07,
+     "same_top_class_cpu_vs_stored_test": 5126
+    }
+   ]
+  },
+  "noisy": {
+   "set": "citeseq_noise20",
+   "fold": "fold_05",
+   "test_donors": [
+    "P1"
+   ],
+   "selected_members": {
+    "V00:gate": 1
+   },
+   "library_check": {
+    "cells": 5126,
+    "temperature": 1.1755479062836085,
+    "temperature_stored": 1.1755479062836085,
+    "same_prediction": 5126,
+    "same_released_label": 5126,
+    "same_resolution": 5126,
+    "max_abs_probability_difference": 9.974659986866641e-17
+   },
+   "refit": [
+    {
+     "family": "gate",
+     "seed": 2718,
+     "best_epoch": 6,
+     "seconds": 0.8,
+     "bit_identical_all_cells": true,
+     "max_abs_difference_all_cells": 0.0,
+     "max_abs_difference_cpu_vs_stored_test": 5.364418029785156e-07,
+     "same_top_class_cpu_vs_stored_test": 5126
+    },
+    {
+     "family": "gate",
+     "seed": 16180,
+     "best_epoch": 3,
+     "seconds": 0.6,
+     "bit_identical_all_cells": true,
+     "max_abs_difference_all_cells": 0.0,
+     "max_abs_difference_cpu_vs_stored_test": 5.364418029785156e-07,
+     "same_top_class_cpu_vs_stored_test": 5126
+    },
+    {
+     "family": "gate",
+     "seed": 31415,
+     "best_epoch": 4,
+     "seconds": 0.6,
+     "bit_identical_all_cells": true,
+     "max_abs_difference_all_cells": 0.0,
+     "max_abs_difference_cpu_vs_stored_test": 6.556510925292969e-07,
+     "same_top_class_cpu_vs_stored_test": 5126
+    },
+    {
+     "family": "gate",
+     "seed": 27182,
+     "best_epoch": 5,
+     "seconds": 0.7,
+     "bit_identical_all_cells": true,
+     "max_abs_difference_all_cells": 0.0,
+     "max_abs_difference_cpu_vs_stored_test": 5.960464477539062e-07,
+     "same_top_class_cpu_vs_stored_test": 5126
+    },
+    {
+     "family": "gate",
+     "seed": 14142,
+     "best_epoch": 4,
+     "seconds": 0.6,
+     "bit_identical_all_cells": true,
+     "max_abs_difference_all_cells": 0.0,
+     "max_abs_difference_cpu_vs_stored_test": 5.960464477539062e-07,
+     "same_top_class_cpu_vs_stored_test": 5126
+    }
+   ]
+  }
+ },
+ "cells": 5126,
+ "genes_union": 1017,
+ "counts_max": 43428,
+ "true_label_counts": {
+  "CD16 Mono": 300,
+  "NK": 300,
+  "CD4 TCM": 300,
+  "CD8 Naive": 300,
+  "CD4 TEM": 300,
+  "Treg": 300,
+  "CD14 Mono": 300,
+  "CD8 TCM": 300,
+  "CD4 Naive": 300,
+  "B naive": 300,
+  "CD8 TEM": 300,
+  "CD4 CTL": 300,
+  "cDC2": 247,
+  "HSPC": 222,
+  "Platelet": 139,
+  "gdT": 129,
+  "B memory": 124,
+  "Doublet": 101,
+  "NK_CD56bright": 96,
+  "B intermediate": 81,
+  "NK Proliferating": 77,
+  "dnT": 64,
+  "pDC": 57,
+  "Plasmablast": 50,
+  "MAIT": 43,
+  "Eryth": 24,
+  "CD4 Proliferating": 21,
+  "cDC1": 21,
+  "CD8 Proliferating": 16,
+  "ASDC": 9,
+  "ILC": 5
+ },
+ "finished": "2026-11-29 16:47:19 PST"
+}

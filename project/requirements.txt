@@ -1,0 +1,16 @@
+# The packages project.ipynb needs, at the versions it ran with on Python 3.11.6.
+# Each has wheels for Python 3.11 to 3.13 on Apple-silicon Macs, Linux and Windows.
+# pandas 2.2.3 and scikit-learn 1.5.2 are older than the package's own minimums (2.3 and 1.7), which its tests
+# use; the notebook runs only parts of the package that work with them.
+# Install with: pip install -r requirements.txt
+# On Python 3.14 or later, which some of these versions do not support, see "Run it" in README.md.
+# On Linux, PyPI's torch also installs CUDA libraries; for the smaller CPU build, first run:
+# pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.17.1
+scikit-learn==1.5.2
+torch==2.6.0
+matplotlib==3.11.2
+nbconvert==7.17.2
+ipykernel==7.4.0

@@ -1,0 +1,7 @@
+{
+ "tolerance": 0.02,
+ "settings": 2,
+ "invalid_settings": [],
+ "wording": "at least as good as both published tools",
+ "failing_in_rule": []
+}

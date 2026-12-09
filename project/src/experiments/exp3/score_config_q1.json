@@ -1,0 +1,110 @@
+[
+ {
+  "setting": "citeseq_cap1000",
+  "part": "Q1",
+  "dir": "<DATA_ROOT>/rarebit_exp3_20261125/runs/citeseq_cap1000",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp3_20261125/data/base/citeseq_cap1000/counts.h5ad"
+ },
+ {
+  "setting": "citeseq_cap1000__rare10__s20261124",
+  "part": "Q1",
+  "dir": "<DATA_ROOT>/rarebit_exp3_20261125/runs/citeseq_cap1000__rare10__s20261124",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp3_20261125/data/base/citeseq_cap1000/counts.h5ad"
+ },
+ {
+  "setting": "citeseq_cap1000__rare5__s20261124",
+  "part": "Q1",
+  "dir": "<DATA_ROOT>/rarebit_exp3_20261125/runs/citeseq_cap1000__rare5__s20261124",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp3_20261125/data/base/citeseq_cap1000/counts.h5ad"
+ },
+ {
+  "setting": "citeseq_cap1000__rare2__s20261124",
+  "part": "Q1",
+  "dir": "<DATA_ROOT>/rarebit_exp3_20261125/runs/citeseq_cap1000__rare2__s20261124",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp3_20261125/data/base/citeseq_cap1000/counts.h5ad"
+ },
+ {
+  "setting": "citeseq_cap1000__rare1__s20261124",
+  "part": "Q1",
+  "dir": "<DATA_ROOT>/rarebit_exp3_20261125/runs/citeseq_cap1000__rare1__s20261124",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": false,
+  "source_counts": "<DATA_ROOT>/rarebit_exp3_20261125/data/base/citeseq_cap1000/counts.h5ad"
+ },
+ {
+  "setting": "citeseq_cap1000__rare10__s20261125",
+  "part": "Q1",
+  "dir": "<DATA_ROOT>/rarebit_exp3_20261125/runs/citeseq_cap1000__rare10__s20261125",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp3_20261125/data/base/citeseq_cap1000/counts.h5ad"
+ },
+ {
+  "setting": "citeseq_cap1000__rare5__s20261125",
+  "part": "Q1",
+  "dir": "<DATA_ROOT>/rarebit_exp3_20261125/runs/citeseq_cap1000__rare5__s20261125",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp3_20261125/data/base/citeseq_cap1000/counts.h5ad"
+ },
+ {
+  "setting": "citeseq_cap1000__rare2__s20261125",
+  "part": "Q1",
+  "dir": "<DATA_ROOT>/rarebit_exp3_20261125/runs/citeseq_cap1000__rare2__s20261125",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp3_20261125/data/base/citeseq_cap1000/counts.h5ad"
+ },
+ {
+  "setting": "citeseq_cap1000__rare1__s20261125",
+  "part": "Q1",
+  "dir": "<DATA_ROOT>/rarebit_exp3_20261125/runs/citeseq_cap1000__rare1__s20261125",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": false,
+  "source_counts": "<DATA_ROOT>/rarebit_exp3_20261125/data/base/citeseq_cap1000/counts.h5ad"
+ }
+]

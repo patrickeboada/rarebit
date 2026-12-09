@@ -1,0 +1,102 @@
+[
+ {
+  "setting": "g2_nb_noise00_s41_c3000__Common_A__p2.5",
+  "part": "A",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/g2_nb_noise00_s41_c3000__Common_A__p2.5",
+  "types": [
+   "Common_A"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp1_20261124/data/partA_sims/g2_nb_noise00_s41_c3000/counts.h5ad"
+ },
+ {
+  "setting": "g2_nb_noise00_s41_c3000__Common_A__p1.0",
+  "part": "A",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/g2_nb_noise00_s41_c3000__Common_A__p1.0",
+  "types": [
+   "Common_A"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp1_20261124/data/partA_sims/g2_nb_noise00_s41_c3000/counts.h5ad"
+ },
+ {
+  "setting": "g2_nb_noise00_s41_c3000__Common_A__p0.5",
+  "part": "A",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/g2_nb_noise00_s41_c3000__Common_A__p0.5",
+  "types": [
+   "Common_A"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp1_20261124/data/partA_sims/g2_nb_noise00_s41_c3000/counts.h5ad"
+ },
+ {
+  "setting": "g2_nb_noise00_s41_c3000__Common_A__p0.25",
+  "part": "A",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/g2_nb_noise00_s41_c3000__Common_A__p0.25",
+  "types": [
+   "Common_A"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp1_20261124/data/partA_sims/g2_nb_noise00_s41_c3000/counts.h5ad"
+ },
+ {
+  "setting": "g2_nb_noise00_s41_c3000__Common_A__p0.1",
+  "part": "A",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/g2_nb_noise00_s41_c3000__Common_A__p0.1",
+  "types": [
+   "Common_A"
+  ],
+  "in_rule": false,
+  "source_counts": "<DATA_ROOT>/rarebit_exp1_20261124/data/partA_sims/g2_nb_noise00_s41_c3000/counts.h5ad"
+ },
+ {
+  "setting": "g2_nb_noise00_s42_c3000__Common_A__p2.5",
+  "part": "A",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/g2_nb_noise00_s42_c3000__Common_A__p2.5",
+  "types": [
+   "Common_A"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp1_20261124/data/partA_sims/g2_nb_noise00_s42_c3000/counts.h5ad"
+ },
+ {
+  "setting": "g2_nb_noise00_s42_c3000__Common_A__p1.0",
+  "part": "A",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/g2_nb_noise00_s42_c3000__Common_A__p1.0",
+  "types": [
+   "Common_A"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp1_20261124/data/partA_sims/g2_nb_noise00_s42_c3000/counts.h5ad"
+ },
+ {
+  "setting": "g2_nb_noise00_s42_c3000__Common_A__p0.5",
+  "part": "A",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/g2_nb_noise00_s42_c3000__Common_A__p0.5",
+  "types": [
+   "Common_A"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp1_20261124/data/partA_sims/g2_nb_noise00_s42_c3000/counts.h5ad"
+ },
+ {
+  "setting": "g2_nb_noise00_s42_c3000__Common_A__p0.25",
+  "part": "A",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/g2_nb_noise00_s42_c3000__Common_A__p0.25",
+  "types": [
+   "Common_A"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp1_20261124/data/partA_sims/g2_nb_noise00_s42_c3000/counts.h5ad"
+ },
+ {
+  "setting": "g2_nb_noise00_s42_c3000__Common_A__p0.1",
+  "part": "A",
+  "dir": "<DATA_ROOT>/rarebit_exp1_20261124/runs/g2_nb_noise00_s42_c3000__Common_A__p0.1",
+  "types": [
+   "Common_A"
+  ],
+  "in_rule": false,
+  "source_counts": "<DATA_ROOT>/rarebit_exp1_20261124/data/partA_sims/g2_nb_noise00_s42_c3000/counts.h5ad"
+ }
+]

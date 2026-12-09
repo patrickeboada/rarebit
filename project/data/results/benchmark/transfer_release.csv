@@ -1,0 +1,5 @@
+dataset,method,calibration,cells,released,parent_only,review,error_released,donors_ge12,donors_over,groups_ge12,groups_over,ece,aurc,macro_f1
+ifnb_transfer,nbcvae,held_out,7415,0.81281,0.15145,0.03574,0.1334,8,5,60,22,0.07422,0.05472,0.83737
+ifnb_transfer,nbcvae,every_donor_bound,7415,0.83385,0.14147,0.02468,0.12049,8,3,78,23,0.06935,0.05619,0.83737
+ifnb_transfer,celltypist,held_out,7415,0.62994,0.32515,0.04491,0.05159,8,0,51,10,0.07521,0.03641,0.84088
+ifnb_transfer,celltypist,every_donor_bound,7415,0.79798,0.18328,0.01875,0.05036,8,0,76,15,0.07335,0.03628,0.84088

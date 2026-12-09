@@ -1,0 +1,40 @@
+set,scores_file,role,table1_row,source,simulator,seed,training_labels,labeled_share,wrong_label_share,cells,genes,subjects,subject_unit,types,rare_types
+g2_nb_noise00_s21,table1_scores.csv,confirmation,"Simulations, 8 sets (mean)","simulation, this work","G2, negative binomial",21,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+g2_nb_noise00_s22,table1_scores.csv,confirmation,"Simulations, 8 sets (mean)","simulation, this work","G2, negative binomial",22,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+g2_lnzi_noise00_s21,table1_scores.csv,confirmation,"Simulations, 8 sets (mean)","simulation, this work","G2, log-normal Poisson with dropout",21,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+g2_lnzi_noise00_s22,table1_scores.csv,confirmation,"Simulations, 8 sets (mean)","simulation, this work","G2, log-normal Poisson with dropout",22,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+g2_nb_noise20_s21,table1_scores.csv,confirmation,"Simulations, 8 sets (mean)","simulation, this work","G2, negative binomial",21,20% swapped to a similar type,1.0,0.199,7200,3000,12,simulated subject,6,2
+g2_lnzi_noise20_s21,table1_scores.csv,confirmation,"Simulations, 8 sets (mean)","simulation, this work","G2, log-normal Poisson with dropout",21,20% swapped to a similar type,1.0,0.1964,7200,3000,12,simulated subject,6,2
+sim_clean_5501,table1_scores.csv,confirmation,"Simulations, 8 sets (mean)","simulation, this work","SCV4, clean",5501,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+sim_overlap_noise_5501,table1_scores.csv,confirmation,"Simulations, 8 sets (mean)","simulation, this work","SCV4, overlapping types",5501,8% redrawn at random,1.0,0.0656,7200,3000,12,simulated subject,6,2
+lake_endothelial,table1_scores.csv,confirmation,Kidney endothelium,Lake et al. 2025 [7],,,correct,1.0,0.0,10767,35448,40,donor,17,3
+xu2023_kidney,table1_scores.csv,confirmation,Kidney,Xu et al. 2023 [8],,,correct,1.0,0.0,11274,32682,40,donor,25,9
+lake_epithelial,table1_scores.csv,"confirmation, not in Table 1",,Lake et al. 2025 [7],,,correct,1.0,0.0,17057,35448,40,donor,41,27
+g2_nb_noise00_s21_lab10,table1_scores.csv,secondary (10% of cells labeled),,"simulation, this work","G2, negative binomial",21,"correct, on 10% of cells",0.1013,0.0,7200,3000,12,simulated subject,6,2
+xu2023_kidney_lab10,table1_scores.csv,secondary (10% of cells labeled),,Xu et al. 2023 [8],,,"correct, on 10% of cells",0.1108,0.0,11274,32682,40,donor,25,9
+ifnb_clean,table1_scores.csv,development,"IFNB, clean labels","Kang et al. 2018 [4], GEO GSE96583",,,correct,1.0,0.0,13963,32938,8,donor,13,4
+ifnb_uni20,table1_scores.csv,development,"IFNB, 20% random wrong labels","Kang et al. 2018 [4], GEO GSE96583",,,20% set to a random other type,1.0,0.2035,13963,32938,8,donor,13,4
+ifnb_nbr20,table1_scores.csv,development,"IFNB, 20% swapped to a similar type","Kang et al. 2018 [4], GEO GSE96583",,,20% swapped to a similar type,1.0,0.2035,13963,32938,8,donor,13,4
+ifnb_markers,table1_scores.csv,development,"IFNB, marker-derived labels","Kang et al. 2018 [4], GEO GSE96583",,,derived from marker genes,0.8046,0.0885,13963,32938,8,donor,13,4
+steele_fibroblast,rerun_scores.csv,development,Skin fibroblasts,Steele et al. 2025 [6],,,correct,1.0,0.0,22834,36601,21,study,12,0
+parse_pbmc,rerun_scores.csv,development,Parse blood cells,"Oesinghaus et al. 2025 [5], Parse Biosciences",,,correct,1.0,0.0,32502,40352,12,donor,16,2
+ifnb,rerun_scores.csv,development,,"Kang et al. 2018 [4], GEO GSE96583",,,correct,1.0,0.0,13963,32938,8,donor,13,4
+g2_nb_noise00_s11,rerun_scores.csv,development,,"simulation, this work","G2, negative binomial",11,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+g2_nb_noise00_s12,rerun_scores.csv,development,,"simulation, this work","G2, negative binomial",12,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+g2_nb_noise10_s11,rerun_scores.csv,development,,"simulation, this work","G2, negative binomial",11,10% swapped to a similar type,1.0,0.1017,7200,3000,12,simulated subject,6,2
+g2_nb_noise10_s12,rerun_scores.csv,development,,"simulation, this work","G2, negative binomial",12,10% swapped to a similar type,1.0,0.0964,7200,3000,12,simulated subject,6,2
+g2_nb_noise20_s11,rerun_scores.csv,development,,"simulation, this work","G2, negative binomial",11,20% swapped to a similar type,1.0,0.1943,7200,3000,12,simulated subject,6,2
+g2_nb_noise20_s12,rerun_scores.csv,development,,"simulation, this work","G2, negative binomial",12,20% swapped to a similar type,1.0,0.2008,7200,3000,12,simulated subject,6,2
+g2_lnzi_noise00_s11,rerun_scores.csv,development,,"simulation, this work","G2, log-normal Poisson with dropout",11,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+g2_lnzi_noise00_s12,rerun_scores.csv,development,,"simulation, this work","G2, log-normal Poisson with dropout",12,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+g2_lnzi_noise10_s11,rerun_scores.csv,development,,"simulation, this work","G2, log-normal Poisson with dropout",11,10% swapped to a similar type,1.0,0.1013,7200,3000,12,simulated subject,6,2
+g2_lnzi_noise10_s12,rerun_scores.csv,development,,"simulation, this work","G2, log-normal Poisson with dropout",12,10% swapped to a similar type,1.0,0.0947,7200,3000,12,simulated subject,6,2
+g2_lnzi_noise20_s11,rerun_scores.csv,development,,"simulation, this work","G2, log-normal Poisson with dropout",11,20% swapped to a similar type,1.0,0.1956,7200,3000,12,simulated subject,6,2
+g2_lnzi_noise20_s12,rerun_scores.csv,development,,"simulation, this work","G2, log-normal Poisson with dropout",12,20% swapped to a similar type,1.0,0.2006,7200,3000,12,simulated subject,6,2
+sim_clean_481,rerun_scores.csv,development,,"simulation, this work","SCV4, clean",481,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+sim_clean_729,rerun_scores.csv,development,,"simulation, this work","SCV4, clean",729,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+sim_clean_1031,rerun_scores.csv,development,,"simulation, this work","SCV4, clean",1031,correct,1.0,0.0,7200,3000,12,simulated subject,6,2
+sim_overlap_noise_481,rerun_scores.csv,development,,"simulation, this work","SCV4, overlapping types",481,8% redrawn at random,1.0,0.066,7200,3000,12,simulated subject,6,2
+sim_overlap_noise_729,rerun_scores.csv,development,,"simulation, this work","SCV4, overlapping types",729,8% redrawn at random,1.0,0.0664,7200,3000,12,simulated subject,6,2
+sim_overlap_noise_1031,rerun_scores.csv,development,,"simulation, this work","SCV4, overlapping types",1031,8% redrawn at random,1.0,0.0675,7200,3000,12,simulated subject,6,2
+ifnb_transfer,transfer_scores.csv; transfer_release.csv,transfer test,,"Kang et al. 2018 [4], GEO GSE96583",,,"correct; trained on control cells, scored on the stimulated cells",1.0,0.0,13963,32938,8,donor,13,4

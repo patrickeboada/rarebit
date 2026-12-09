@@ -1,0 +1,4 @@
+dataset,method,released_share,error_among_released
+"citeseq_cap1000 (Experiment 3, clean)",Rarebit,0.9221318261599091,0.04441252169749207
+citeseq_cap1000_uni20,Rarebit,0.0,0.0
+citeseq_cap1000_uni20b,Rarebit,0.0,0.0

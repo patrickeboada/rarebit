@@ -1,0 +1,29 @@
+1. Rule checks recomputed (recall and F1 of Rarebit against the higher of scANVI's and CellTypist's; pass if each is at least that minus 0.02)
+  citeseq_cap1000_uni20    HSPC         recall 0.9786 vs 0.9572 (+0.0214)  F1 0.9831 vs 0.7776 (+0.2055)  pass True
+  citeseq_cap1000_uni20    pDC          recall 0.9964 vs 0.9929 (+0.0036)  F1 0.9888 vs 0.9756 (+0.0133)  pass True
+  citeseq_cap1000_uni20    Plasmablast  recall 0.9880 vs 0.9880 (+0.0000)  F1 0.9850 vs 0.8277 (+0.1574)  pass True
+  citeseq_cap1000_uni20: cells per method [90589, 90589, 90589]; same cells, each once: True
+  citeseq_cap1000_uni20b   HSPC         recall 0.9878 vs 0.9633 (+0.0245)  F1 0.9863 vs 0.7692 (+0.2170)  pass True
+  citeseq_cap1000_uni20b   pDC          recall 0.9941 vs 0.9799 (+0.0142)  F1 0.9888 vs 0.9695 (+0.0193)  pass True
+  citeseq_cap1000_uni20b   Plasmablast  recall 0.9910 vs 0.9970 (-0.0060)  F1 0.9821 vs 0.8818 (+0.1003)  pass True
+  citeseq_cap1000_uni20b: cells per method [90589, 90589, 90589]; same cells, each once: True
+  all 6 pass: True
+
+2. Rarebit's release outcome per cell (count, share)
+  rarebit_exp5_20261130/runs/citeseq_cap1000_uni20: 90589 cells; review_required 90589 (100.0000%)
+  rarebit_exp5_20261130/runs/citeseq_cap1000_uni20b: 90589 cells; review_required 90582 (99.9923%); parent_only 7 (0.0077%)
+  rarebit_exp1_20261124/runs/citeseq_clean: 42097 cells; broad_identity 36989 (87.8661%); parent_only 4907 (11.6564%); review_required 201 (0.4775%)
+  rarebit_exp1_20261124/runs/citeseq_noise20: 42097 cells; review_required 42086 (99.9739%); broad_identity 11 (0.0261%)
+  rarebit_exp3_20261125/runs/citeseq_cap1000: 90589 cells; broad_identity 83535 (92.2132%); parent_only 6665 (7.3574%); review_required 389 (0.4294%)
+
+3. Rarebit's calls on the noisy sets against the training label and the truth (held-out cells)
+  citeseq_cap1000_uni20: 90589 cells; call differs from training label 0.2640; from truth 0.0805; training label differs from truth 0.2000; among correct calls, training label differs 0.2003
+  citeseq_cap1000_uni20b: 90589 cells; call differs from training label 0.2644; from truth 0.0813; training label differs from truth 0.2000; among correct calls, training label differs 0.2000
+
+4. Training labels of the three rare types
+  citeseq_cap1000_uni20 HSPC: true 327; true keeping the label 256; labeled 851; labeled but another type 595 (0.699)
+  citeseq_cap1000_uni20 pDC: true 844; true keeping the label 688; labeled 1245; labeled but another type 557 (0.447)
+  citeseq_cap1000_uni20 Plasmablast: true 333; true keeping the label 255; labeled 904; labeled but another type 649 (0.718)
+  citeseq_cap1000_uni20b HSPC: true 327; true keeping the label 260; labeled 887; labeled but another type 627 (0.707)
+  citeseq_cap1000_uni20b pDC: true 844; true keeping the label 684; labeled 1273; labeled but another type 589 (0.463)
+  citeseq_cap1000_uni20b Plasmablast: true 333; true keeping the label 268; labeled 859; labeled but another type 591 (0.688)

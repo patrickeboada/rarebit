@@ -1,0 +1,5 @@
+method,cells,macro_f1,donor_macro_f1,accuracy,rare_f1,released,error_among_released,stim_macro_f1_trained_on_both,transfer_cost
+nbcvae 1.0.0,7415,0.8374,0.8128,0.8367,0.8477,0.8128,0.1334,0.9119,0.0745
+nbcvae 0.1.0,7415,0.7805,0.7726,0.7842,0.7582,0.764,0.1866,0.9039,0.1234
+scANVI panel,7415,0.8035,0.7835,0.8548,0.7431,0.7157,0.1016,0.9098,0.1063
+CellTypist,7415,0.8503,0.8369,0.8856,0.834,0.6978,0.0601,0.8921,0.0418

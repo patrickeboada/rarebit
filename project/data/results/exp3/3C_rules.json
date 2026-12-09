@@ -1,0 +1,619 @@
+{
+ "variants": {
+  "R1": {
+   "arm": "R1",
+   "kept": false,
+   "benefit_met": true,
+   "delta": 0.022198794614565812,
+   "groups": {
+    "T": 0.05083827245279525,
+    "P": -0.00048528534912001264,
+    "N": 0.016243396740022207
+   },
+   "groups_by_root": {
+    "T": {
+     "A": 0.05164943167310014,
+     "B": 0.046140034029660326,
+     "C": 0.05472535165562528
+    },
+    "P": {
+     "A": -0.0005924170616113944,
+     "B": -0.000583233566189334,
+     "C": -0.00028020541955930955
+    },
+    "N": {
+     "A": 0.014376946313972289,
+     "B": 0.013914092487378314,
+     "C": 0.020439151418716026
+    }
+   },
+   "parts": {
+    "K1": {
+     "value": 0.022198794614565812,
+     "limit": 0.02,
+     "met": true,
+     "text": "Delta +0.0222 (needed at least +0.020)"
+    },
+    "K2": {
+     "value": {
+      "A": 0.021811320308487012,
+      "B": 0.019823630983616437,
+      "C": 0.024961432551594
+     },
+     "met": true,
+     "text": "Delta at roots A, B, C +0.0218, +0.0198, +0.0250 (each must be above 0)"
+    },
+    "K3": {
+     "value": {
+      "T": 0.05083827245279525,
+      "P": -0.00048528534912001264,
+      "N": 0.016243396740022207
+     },
+     "limit": -0.01,
+     "met": true,
+     "text": "group gains T +0.0508, P -0.0005, N +0.0162 (each at least -0.010)"
+    },
+    "H1": {
+     "met": true,
+     "items": [
+      {
+       "part": "H1",
+       "key": "ifnb_clean",
+       "what": "ifnb_clean",
+       "gain": 0.007230970515976098,
+       "tolerance": 0.003,
+       "met": true
+      },
+      {
+       "part": "H1",
+       "key": "lake_epi_devA",
+       "what": "lake_epi_devA",
+       "gain": 0.00630302010034689,
+       "tolerance": 0.003,
+       "met": true
+      },
+      {
+       "part": "H1",
+       "key": "lake_epi_devB",
+       "what": "lake_epi_devB",
+       "gain": 0.004610182233294051,
+       "tolerance": 0.003922430539791022,
+       "met": true
+      },
+      {
+       "part": "H1",
+       "key": "citeseq_clean",
+       "what": "citeseq_clean",
+       "gain": -0.0017333279914975759,
+       "tolerance": 0.003,
+       "met": true
+      }
+     ]
+    },
+    "H2": {
+     "met": false,
+     "items": [
+      {
+       "part": "H2",
+       "key": "ifnb_uni20",
+       "what": "ifnb_uni20",
+       "gain": -0.03065733381645212,
+       "tolerance": 0.005,
+       "met": false
+      },
+      {
+       "part": "H2",
+       "key": "ifnb_nbr20",
+       "what": "ifnb_nbr20",
+       "gain": 0.0023819766235372666,
+       "tolerance": 0.005,
+       "met": true
+      },
+      {
+       "part": "H2",
+       "key": "citeseq_noise20",
+       "what": "citeseq_noise20",
+       "gain": -0.01713968816423835,
+       "tolerance": 0.005,
+       "met": false
+      }
+     ]
+    },
+    "H3": {
+     "met": false,
+     "items": [
+      {
+       "part": "H3",
+       "key": "sims_clean",
+       "what": "the mean of the 4 clean G2 simulations",
+       "gain": -0.0022222994927183124,
+       "tolerance": 0.003009534230752231,
+       "met": true
+      },
+      {
+       "part": "H3",
+       "key": "sims_noisy",
+       "what": "the mean of the 4 G2 simulations with 20% wrong labels",
+       "gain": -0.011744920855191965,
+       "tolerance": 0.005,
+       "met": false
+      },
+      {
+       "part": "H3",
+       "key": "titration",
+       "what": "the mean of the 8 titration sets",
+       "gain": 0.011504009510795036,
+       "tolerance": 0.003,
+       "met": true
+      }
+     ]
+    },
+    "H4": {
+     "met": false,
+     "items": [
+      {
+       "part": "H4",
+       "key": "T",
+       "what": "group T rare-type precision",
+       "gain": -0.0008237909110061271,
+       "tolerance": 0.02,
+       "met": true
+      },
+      {
+       "part": "H4",
+       "key": "P",
+       "what": "group P rare-type precision",
+       "gain": -0.008012404175102128,
+       "tolerance": 0.02,
+       "met": true
+      },
+      {
+       "part": "H4",
+       "key": "N",
+       "what": "group N rare-type precision",
+       "gain": -0.03427171171931179,
+       "tolerance": 0.02,
+       "met": false
+      }
+     ]
+    }
+   },
+   "wording": "R1 (classifier re-training) raised rare-type recall by +0.0222 but lowered macro-F1 on ifnb_uni20 by 0.0307 (limit 0.0050); macro-F1 on citeseq_noise20 by 0.0171 (limit 0.0050); macro-F1 on the mean of the 4 G2 simulations with 20% wrong labels by 0.0117 (limit 0.0050); rare-type precision in group N by 0.0343 (limit 0.020), so it was not kept."
+  },
+  "R2": {
+   "arm": "R2",
+   "kept": false,
+   "benefit_met": false,
+   "delta": -0.003305711980779069,
+   "groups": {
+    "T": -0.0067312661442504584,
+    "P": 0.0004331911371347844,
+    "N": -0.003619060935221534
+   },
+   "groups_by_root": {
+    "T": {
+     "A": -0.006366544496588314,
+     "B": -0.011691522962127526,
+     "C": -0.002135730974035535
+    },
+    "P": {
+     "A": 0.0003949447077409296,
+     "B": 0.0007071563497929589,
+     "C": 0.0001974723538704648
+    },
+    "N": {
+     "A": -0.002199562065381017,
+     "B": -0.005332598197273578,
+     "C": -0.0033250225430100063
+    }
+   },
+   "parts": {
+    "K1": {
+     "value": -0.003305711980779069,
+     "limit": 0.02,
+     "met": false,
+     "text": "Delta -0.0033 (needed at least +0.020)"
+    },
+    "K2": {
+     "value": {
+      "A": -0.002723720618076134,
+      "B": -0.005438988269869382,
+      "C": -0.0017544270543916921
+     },
+     "met": false,
+     "text": "Delta at roots A, B, C -0.0027, -0.0054, -0.0018 (each must be above 0)"
+    },
+    "K3": {
+     "value": {
+      "T": -0.0067312661442504584,
+      "P": 0.0004331911371347844,
+      "N": -0.003619060935221534
+     },
+     "limit": -0.01,
+     "met": true,
+     "text": "group gains T -0.0067, P +0.0004, N -0.0036 (each at least -0.010)"
+    },
+    "H1": {
+     "met": true,
+     "items": [
+      {
+       "part": "H1",
+       "key": "ifnb_clean",
+       "what": "ifnb_clean",
+       "gain": 0.0028345786947736595,
+       "tolerance": 0.003,
+       "met": true
+      },
+      {
+       "part": "H1",
+       "key": "lake_epi_devA",
+       "what": "lake_epi_devA",
+       "gain": 0.0005043704105872256,
+       "tolerance": 0.003,
+       "met": true
+      },
+      {
+       "part": "H1",
+       "key": "lake_epi_devB",
+       "what": "lake_epi_devB",
+       "gain": -0.0009227268681256303,
+       "tolerance": 0.003922430539791022,
+       "met": true
+      },
+      {
+       "part": "H1",
+       "key": "citeseq_clean",
+       "what": "citeseq_clean",
+       "gain": 0.0005918995996260964,
+       "tolerance": 0.003,
+       "met": true
+      }
+     ]
+    },
+    "H2": {
+     "met": true,
+     "items": [
+      {
+       "part": "H2",
+       "key": "ifnb_uni20",
+       "what": "ifnb_uni20",
+       "gain": 0.0006685127063370914,
+       "tolerance": 0.005,
+       "met": true
+      },
+      {
+       "part": "H2",
+       "key": "ifnb_nbr20",
+       "what": "ifnb_nbr20",
+       "gain": 0.007005833746286938,
+       "tolerance": 0.005,
+       "met": true
+      },
+      {
+       "part": "H2",
+       "key": "citeseq_noise20",
+       "what": "citeseq_noise20",
+       "gain": 0.005803176287703844,
+       "tolerance": 0.005,
+       "met": true
+      }
+     ]
+    },
+    "H3": {
+     "met": false,
+     "items": [
+      {
+       "part": "H3",
+       "key": "sims_clean",
+       "what": "the mean of the 4 clean G2 simulations",
+       "gain": 0.0002666813196439133,
+       "tolerance": 0.003009534230752231,
+       "met": true
+      },
+      {
+       "part": "H3",
+       "key": "sims_noisy",
+       "what": "the mean of the 4 G2 simulations with 20% wrong labels",
+       "gain": -0.011338596765735823,
+       "tolerance": 0.005,
+       "met": false
+      },
+      {
+       "part": "H3",
+       "key": "titration",
+       "what": "the mean of the 8 titration sets",
+       "gain": -0.0013946968948033895,
+       "tolerance": 0.003,
+       "met": true
+      }
+     ]
+    },
+    "H4": {
+     "met": true,
+     "items": [
+      {
+       "part": "H4",
+       "key": "T",
+       "what": "group T rare-type precision",
+       "gain": -9.223442928375791e-05,
+       "tolerance": 0.02,
+       "met": true
+      },
+      {
+       "part": "H4",
+       "key": "P",
+       "what": "group P rare-type precision",
+       "gain": 0.0005156056801199904,
+       "tolerance": 0.02,
+       "met": true
+      },
+      {
+       "part": "H4",
+       "key": "N",
+       "what": "group N rare-type precision",
+       "gain": -0.005381948421657373,
+       "tolerance": 0.02,
+       "met": true
+      }
+     ]
+    }
+   },
+   "wording": "R2 (normalized class weights) did not raise rare-type recall enough to be kept: Delta -0.0033 (needed at least +0.020); Delta at roots A, B, C -0.0027, -0.0054, -0.0018 (each must be above 0). R2 (normalized class weights) lowered rare-type recall by 0.0033. R2 (normalized class weights) also lowered macro-F1 on the mean of the 4 G2 simulations with 20% wrong labels by 0.0113 (limit 0.0050), so it was not kept."
+  }
+ },
+ "b0_ranges": {
+  "ifnb_clean": {
+   "macro_f1": 0.0028508522662822333,
+   "rare_recall": 0.008726578130504481,
+   "rare_precision": 0.011454169265492586,
+   "rare_f1": 0.002546411138928617
+  },
+  "ifnb_uni20": {
+   "macro_f1": 0.0047626245025067515,
+   "rare_recall": 0.0010693965316689313,
+   "rare_precision": 0.029511232887295735,
+   "rare_f1": 0.015079751059494106
+  },
+  "ifnb_nbr20": {
+   "macro_f1": 0.0011996228091599725,
+   "rare_recall": 0.021035647104960642,
+   "rare_precision": 0.01010779340796697,
+   "rare_f1": 0.00845406201281218
+  },
+  "lake_epi_devA": {
+   "macro_f1": 0.000804704251253674,
+   "rare_recall": 0.0005679221103560561,
+   "rare_precision": 0.002184775827688279,
+   "rare_f1": 0.0001314129499382921
+  },
+  "lake_epi_devB": {
+   "macro_f1": 0.003922430539791022,
+   "rare_recall": 0.005509210837386869,
+   "rare_precision": 0.008471025560964685,
+   "rare_f1": 0.004718424923289333
+  },
+  "g2_nb_noise00_s11": {
+   "macro_f1": 0.003642051400602364,
+   "rare_recall": 0.022222222222222143,
+   "rare_precision": 0.020712046574115517,
+   "rare_f1": 0.011649267836009392
+  },
+  "g2_nb_noise00_s12": {
+   "macro_f1": 0.0033190941781672256,
+   "rare_recall": 0.005076142131979822,
+   "rare_precision": 0.005714285714285783,
+   "rare_f1": 0.005376344086021501
+  },
+  "g2_lnzi_noise00_s11": {
+   "macro_f1": 0.008274429320181853,
+   "rare_recall": 0.030054644808743203,
+   "rare_precision": 0.004750000000000032,
+   "rare_f1": 0.02149574563367662
+  },
+  "g2_lnzi_noise00_s12": {
+   "macro_f1": 0.001041323090906321,
+   "rare_recall": 0.010869565217391353,
+   "rare_precision": 0.009645177411294226,
+   "rare_f1": 0.003303819215012549
+  },
+  "g2_nb_noise20_s11": {
+   "macro_f1": 0.008277295311472255,
+   "rare_recall": 0.027472527472527597,
+   "rare_precision": 0.029868355688027814,
+   "rare_f1": 0.025486170728976187
+  },
+  "g2_nb_noise20_s12": {
+   "macro_f1": 0.008911379359231475,
+   "rare_recall": 0.013368983957219305,
+   "rare_precision": 0.020144469020354494,
+   "rare_f1": 0.016792575616105032
+  },
+  "g2_lnzi_noise20_s11": {
+   "macro_f1": 0.005991633560315512,
+   "rare_recall": 0.029854368932038744,
+   "rare_precision": 0.011012969588551025,
+   "rare_f1": 0.019556712254201636
+  },
+  "g2_lnzi_noise20_s12": {
+   "macro_f1": 0.006220125569393664,
+   "rare_recall": 0.011299435028248705,
+   "rare_precision": 0.025284090909090784,
+   "rare_f1": 0.012690892514082841
+  },
+  "g2_nb_noise00_s41_c3000__Common_A__p2.5": {
+   "macro_f1": 0.0009565394622939039,
+   "rare_recall": 0.0016694490818029983,
+   "rare_precision": 0.0011551603724397896,
+   "rare_f1": 0.0013441348953171506
+  },
+  "g2_nb_noise00_s41_c3000__Common_A__p1.0": {
+   "macro_f1": 0.0007816990961658776,
+   "rare_recall": 0.004790593017347744,
+   "rare_precision": 0.00035181641458903457,
+   "rare_f1": 0.002346784068729013
+  },
+  "g2_nb_noise00_s41_c3000__Common_A__p0.5": {
+   "macro_f1": 0.0047249248276038935,
+   "rare_recall": 0.016621906075342974,
+   "rare_precision": 0.0007937957621867442,
+   "rare_f1": 0.008682576636953265
+  },
+  "g2_nb_noise00_s41_c3000__Common_A__p0.25": {
+   "macro_f1": 0.008236013176724066,
+   "rare_recall": 0.03578427814473406,
+   "rare_precision": 0.00017601572960801448,
+   "rare_f1": 0.02791006266301954
+  },
+  "g2_nb_noise00_s42_c3000__Common_A__p2.5": {
+   "macro_f1": 0.0015571796726843168,
+   "rare_recall": 0.001299732832695466,
+   "rare_precision": 0.0015146734201690881,
+   "rare_f1": 0.0006148320308063671
+  },
+  "g2_nb_noise00_s42_c3000__Common_A__p1.0": {
+   "macro_f1": 0.0014224560900444327,
+   "rare_recall": 0.006859701061448509,
+   "rare_precision": 0.0010332865894162602,
+   "rare_f1": 0.0035649741383148026
+  },
+  "g2_nb_noise00_s42_c3000__Common_A__p0.5": {
+   "macro_f1": 0.0039005609740953018,
+   "rare_recall": 0.009747996245216273,
+   "rare_precision": 0.00010347346632899601,
+   "rare_f1": 0.005361111295854815
+  },
+  "g2_nb_noise00_s42_c3000__Common_A__p0.25": {
+   "macro_f1": 0.012253350585477385,
+   "rare_recall": 0.061592894793847885,
+   "rare_precision": 0.00023580668343514688,
+   "rare_f1": 0.04474572996629311
+  },
+  "g2_nb_noise00_s41_c3000__Common_A__p0.1": {
+   "macro_f1": 0.009212481587220989,
+   "rare_recall": 0.03150177832619583,
+   "rare_precision": 0.006395704377656797,
+   "rare_f1": 0.05080119453218501
+  },
+  "g2_nb_noise00_s42_c3000__Common_A__p0.1": {
+   "macro_f1": 0.015414474007492296,
+   "rare_recall": 0.04650155245866128,
+   "rare_precision": 0.0,
+   "rare_f1": 0.08491654440953764
+  },
+  "citeseq_clean": {
+   "macro_f1": 0.0007524207289667517,
+   "rare_recall": 0.0,
+   "rare_precision": 0.00039075474278560396,
+   "rare_f1": 0.00019595561605301182
+  },
+  "citeseq_noise20": {
+   "macro_f1": 0.0013233272621370196,
+   "rare_recall": 0.0014143126995859179,
+   "rare_precision": 0.002811137871807312,
+   "rare_f1": 0.0021133880729495846
+  }
+ },
+ "plan_sha256": "de30883c5861082960a7832728c211865b2ed83bc99691a2b83afde4dd15e527",
+ "scorer_sha256": "1cf2264e70e21addf89a74713731e8079d641b430e3ccf98caf907bef3e0ce17",
+ "rare_lists_sha256": "f8f5fe9018183cf7d8c1199f6de199af50b8545fe619a18acbcf8d9d4df8f520",
+ "scores_sha256": "97dd44dce2c0c28494741d7377d9c0302b20dddf22f7e687457a1e95c4965238",
+ "reported_only": {
+  "sets": [
+   "g2_nb_noise00_s41_c3000__Common_A__p0.1",
+   "g2_nb_noise00_s42_c3000__Common_A__p0.1"
+  ],
+  "per_arm": {
+   "B0s": {
+    "rare_recall": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.11170791899542716,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 0.047127349748477626
+     },
+     "mean": 0.0794176343719524
+    },
+    "rare_precision": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.9955656329526309,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 1.0
+     },
+     "mean": 0.9977828164763154
+    },
+    "rare_f1": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.20062369977872527,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 0.08938353905213126
+     },
+     "mean": 0.14500361941542828
+    },
+    "macro_f1": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.7609603339712261,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 0.732360353177592
+     },
+     "mean": 0.746660343574409
+    }
+   },
+   "R1": {
+    "rare_recall": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.20427766083569235,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 0.34914674946446195
+     },
+     "mean": 0.27671220515007716
+    },
+    "rare_precision": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.9901642783631143,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 0.9985326153136835
+     },
+     "mean": 0.994348446838399
+    },
+    "rare_f1": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.338398281185984,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 0.5158885150192881
+     },
+     "mean": 0.427143398102636
+    },
+    "macro_f1": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.7890660246070712,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 0.8246397650436462
+     },
+     "mean": 0.8068528948253587
+    }
+   },
+   "R2": {
+    "rare_recall": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.15332317146935714,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 0.06440898259802152
+     },
+     "mean": 0.10886607703368933
+    },
+    "rare_precision": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.9948060624569579,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 1.0
+     },
+     "mean": 0.997403031228479
+    },
+    "rare_f1": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.2655307894077389,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 0.12037072939794487
+     },
+     "mean": 0.19295075940284187
+    },
+    "macro_f1": {
+     "per_set": {
+      "g2_nb_noise00_s41_c3000__Common_A__p0.1": 0.7711778568985571,
+      "g2_nb_noise00_s42_c3000__Common_A__p0.1": 0.7364043906894594
+     },
+     "mean": 0.7537911237940083
+    }
+   }
+  },
+  "wording": "At the 0.1% level (reported without a rule), recall of Common_A was 0.079 under B0*, 0.277 under R1 and 0.109 under R2 (mean of the two simulation seeds and three seed roots)."
+ }
+}

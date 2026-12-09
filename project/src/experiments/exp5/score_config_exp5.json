@@ -1,0 +1,26 @@
+[
+ {
+  "setting": "citeseq_cap1000_uni20",
+  "part": "E5",
+  "dir": "<DATA_ROOT>/rarebit_exp5_20261130/runs/citeseq_cap1000_uni20",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp5_20261130/data/noisy/citeseq_cap1000_uni20/counts.h5ad"
+ },
+ {
+  "setting": "citeseq_cap1000_uni20b",
+  "part": "E5",
+  "dir": "<DATA_ROOT>/rarebit_exp5_20261130/runs/citeseq_cap1000_uni20b",
+  "types": [
+   "HSPC",
+   "pDC",
+   "Plasmablast"
+  ],
+  "in_rule": true,
+  "source_counts": "<DATA_ROOT>/rarebit_exp5_20261130/data/noisy/citeseq_cap1000_uni20b/counts.h5ad"
+ }
+]
