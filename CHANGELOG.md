@@ -21,6 +21,9 @@ The first version under the name `rarebit`. The rename changes no call, probabil
   cells called the same type.
 - `rarebit.train()` (the command from Python); `rarebit run` checks every config key and option before anything runs.
 - Development arms of the MLP members (`rarebit members --arm`), opt-in; none was adopted.
+- Knockout arms Z1 to Z8 of the MLP members (`rarebit members --arm Z1` and so on), opt-in, for the noise ablation: each
+  removes one part of the recipe (count augmentation, dropout, weight decay, label smoothing, early stopping) or sets
+  the sampler's balance to none or full; Z8 removes the first five together. With no arm, the members are unchanged.
 - A worked example (`examples/rare_type_demo`), and `project/`, the CS 284A course folder: the notebook, a data
   sample, two trained models, the scored result tables, the experiments' scripts as they ran, the report's figure
   code and the comparator runner (`pip install -e ".[compare]"`; `docs/comparisons.md`).

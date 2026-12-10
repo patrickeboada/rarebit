@@ -285,22 +285,25 @@ def test_held_out_donors_cannot_change_a_member_fit(toy_contract, tmp_path, case
 
 
 # ---------------------------------------------------------------------------------- one outer fold, end to end
-def _fold_files(fold):
+def _fold_files(fold, patterns=("*/seed_*/*/checkpoint.pt", "*/seed_*/*/weights.pt", "*/seed_*/*/predictions.npz")):
     """The fold's member files by path relative to the fold: CVAE and encoder checkpoints, MLP weights and every
     member's predictions."""
     fold = Path(fold)
-    return {str(p.relative_to(fold)): p for pattern in ("*/seed_*/*/checkpoint.pt", "*/seed_*/*/weights.pt",
-                                                         "*/seed_*/*/predictions.npz") for p in fold.glob(pattern)}
+    return {str(p.relative_to(fold)): p for pattern in patterns for p in fold.glob(pattern)}
 
 
-@pytest.mark.slow
-def test_held_out_donors_cannot_change_any_member_of_their_fold(toy_adata, toy_contract, tmp_path):
+@pytest.fixture(scope="module")
+def changed_fold_runs(toy_adata, toy_contract, tmp_path_factory):
+    """One outer fold of rarebit train (every family, no --reduced-comparators) and rarebit members, on the toy data
+    and on a copy whose fold-0 test, temperature and threshold donors are changed. Returns the fold's role, the
+    contracts and the runs (by "original" and "held_out_changed"), and a mask of the cells of the other donors."""
     from rarebit import harness
-    from rarebit.mlp_members import MLP_FAMILIES, train_members
+    from rarebit.mlp_members import train_members
     from rarebit.prepare import prepare_dataset
     from rarebit.stacked_cvae.datasets import load_benchmark
     from rarebit.stacked_cvae.splits import grouped_roles
 
+    root = tmp_path_factory.mktemp("isolation")
     role = grouped_roles(toy_adata.obs["donor"].astype(str).to_numpy())["outer_folds"][0]
     held_out = role["test"] + role["temperature"] + role["threshold"]
     # the held-out donors' cells get the genes' counts in reverse order and the next class's label: very different
@@ -311,23 +314,44 @@ def test_held_out_donors_cannot_change_any_member_of_their_fold(toy_adata, toy_c
     classes = sorted(changed.obs["cell_type"].dropna().unique())
     nxt = dict(zip(classes, classes[1:] + classes[:1]))
     changed.obs.loc[rows, "cell_type"] = changed.obs.loc[rows, "cell_type"].map(nxt)
-    changed_contract = prepare_dataset(changed, tmp_path / "data" / "toy", label_key="cell_type", donor_key="donor",
+    changed_contract = prepare_dataset(changed, root / "data" / "toy", label_key="cell_type", donor_key="donor",
                                        parent_by_class=changed.uns["toy_parents"],
                                        marker_programs=changed.uns["toy_markers"])
 
-    # one fold, every family rarebit train fits (no --reduced-comparators), then the MLP members
     train_args = ["--device", "cpu", "--epochs", "2", "--gene-budget", "100", "--batch-size", "128", "--no-stress",
                   "--smoke"]
+    contracts = {"original": toy_contract, "held_out_changed": changed_contract}
     runs = {}
-    for name, contract in {"original": toy_contract, "held_out_changed": changed_contract}.items():
-        runs[name] = tmp_path / "runs" / name
+    for name, contract in contracts.items():
+        runs[name] = root / "runs" / name
         harness.main(["--dataset-contract", str(contract), "--output-dir", str(runs[name])] + train_args)
         train_members(contract, runs[name], device="cpu", seeds=(2718,), log=lambda *_: None)
     assert json.loads((runs["original"] / "donor_roles.json").read_text())["outer_folds"][0] == role
-
     data = load_benchmark(toy_contract)
     np.testing.assert_array_equal(data["cells"], load_benchmark(changed_contract)["cells"])
-    other = ~np.isin(data["donors"], held_out)
+    return dict(role=role, contracts=contracts, runs=runs, other=~np.isin(data["donors"], held_out))
+
+
+def _assert_same_predictions(files_a, files_b, other):
+    """Every predictions.npz of files_a equals its twin in files_b on the cells of other; returns whether any
+    prediction of the remaining (held-out) cells differs."""
+    moved = False
+    for key in sorted(k for k in files_a if k.endswith("predictions.npz")):
+        za, zb = np.load(files_a[key]), np.load(files_b[key])
+        assert sorted(za.files) == sorted(zb.files), key
+        np.testing.assert_array_equal(za["rows"], zb["rows"], err_msg=key)
+        keep = other[za["rows"]]
+        for array in set(za.files) - {"rows"}:
+            np.testing.assert_array_equal(za[array][keep], zb[array][keep], err_msg=f"{key}:{array}")
+            moved |= not np.array_equal(za[array][~keep], zb[array][~keep])
+    return moved
+
+
+@pytest.mark.slow
+def test_held_out_donors_cannot_change_any_member_of_their_fold(changed_fold_runs):
+    from rarebit.mlp_members import MLP_FAMILIES
+
+    role, runs = changed_fold_runs["role"], changed_fold_runs["runs"]
     fold_a, fold_b = (runs[name] / role["outer"] for name in ("original", "held_out_changed"))
     files_a, files_b = _fold_files(fold_a), _fold_files(fold_b)
     assert sorted(files_a) == sorted(files_b)
@@ -335,7 +359,6 @@ def test_held_out_donors_cannot_change_any_member_of_their_fold(toy_adata, toy_c
     assert families == {"former", "raw", "restricted", "encoder", *MLP_FAMILIES}
     assert sum(k.endswith("weights.pt") for k in files_a) == len(MLP_FAMILIES)  # the MLPs' final fits
 
-    held_out_predictions_changed = False
     for key in sorted(files_a):
         if key.endswith("checkpoint.pt"):
             pa, pb = (torch.load(f[key], map_location="cpu", weights_only=False) for f in (files_a, files_b))
@@ -344,17 +367,29 @@ def test_held_out_donors_cannot_change_any_member_of_their_fold(toy_adata, toy_c
         elif key.endswith("weights.pt"):
             _assert_equal(torch.load(files_a[key], weights_only=True), torch.load(files_b[key], weights_only=True),
                           key)
-        else:
-            za, zb = np.load(files_a[key]), np.load(files_b[key])
-            assert sorted(za.files) == sorted(zb.files), key
-            np.testing.assert_array_equal(za["rows"], zb["rows"], err_msg=key)
-            keep = other[za["rows"]]
-            for array in set(za.files) - {"rows"}:
-                np.testing.assert_array_equal(za[array][keep], zb[array][keep], err_msg=f"{key}:{array}")
-                held_out_predictions_changed |= not np.array_equal(za[array][~keep], zb[array][~keep])
     # the change reached the members' inputs: their predictions for the held-out cells moved
-    assert held_out_predictions_changed
+    assert _assert_same_predictions(files_a, files_b, changed_fold_runs["other"])
 
     # fitted on the development donors (stack weights) and the optimizer donors (baselines) only
     for name in ("stack_readouts.json", "simple_baseline_fit.json"):
         _assert_equal(json.loads((fold_a / name).read_text()), json.loads((fold_b / name).read_text()), name)
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("arm", ["Z1", "Z2", "Z3", "Z4", "Z5", "Z6", "Z7", "Z8"])
+def test_held_out_donors_cannot_change_a_knockout_arm(changed_fold_runs, tmp_path, arm):
+    """The knockout arms of the noise ablation (rarebit members --arm Z1 to Z8) keep the donor isolation of the
+    members they change."""
+    from rarebit.member_variants import ARMS, train_variant
+
+    role, runs, contracts = (changed_fold_runs[k] for k in ("role", "runs", "contracts"))
+    folds = {}
+    for name in ("original", "held_out_changed"):
+        out = tmp_path / name
+        train_variant(contracts[name], runs[name], out, arm, seeds=(2718,), folds=[role["outer"]], device="cpu",
+                      log=lambda *_: None)
+        folds[name] = _fold_files(out / role["outer"], ("*/seed_*/*/predictions.npz",))
+    assert sorted(folds["original"]) == sorted(folds["held_out_changed"])
+    assert {Path(k).parts[0] for k in folds["original"]} == set(ARMS[arm].families)
+    assert len(folds["original"]) == len(ARMS[arm].families) * 4  # three inner fits and the final fit
+    assert _assert_same_predictions(folds["original"], folds["held_out_changed"], changed_fold_runs["other"])

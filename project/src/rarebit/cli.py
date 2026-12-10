@@ -297,7 +297,8 @@ def _members(argv):
                         "if the refit's probabilities equal the stored ones exactly (needs the GPU type and software "
                         "the members were trained with)")
     p.add_argument("--arm", help="development, opt-in: train one model-test arm (rarebit.member_variants.ARMS: B0, S1, "
-                                 "M1, M2, T1, X1, K1, K2, A1, A2, O1, O2, G1) into --output-dir (required with --arm)")
+                                 "M1, M2, T1, X1, K1, K2, A1, A2, O1, O2, G1, Z1 to Z8) into --output-dir (required "
+                                 "with --arm)")
     p.add_argument("--seeds",
                    help="with --arm: comma-separated member seeds (an arm uses its first n_seeds; default: the "
                         "package's)")

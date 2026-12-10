@@ -757,6 +757,44 @@ def test_b0_network_and_trainer_are_the_members():
         assert e1 == e2 and list(s1) == list(s2) and all(torch.equal(s1[n], s2[n]) for n in s1)
 
 
+def test_knockout_arms_change_only_their_part(monkeypatch):
+    """The Z arms replace recipe values, skip count augmentation (Z1, Z8) or checkpoint selection (Z5, Z8); B0's
+    recipe is returned as it is."""
+    from rarebit import member_variants as mv
+    from rarebit import mlp_members
+    from rarebit.mlp_members import RECIPES
+
+    assert mv.arm_recipe(RECIPES["e7"], mv.ARMS["B0"]) is RECIPES["e7"]
+    changes = {"Z1": {}, "Z2": dict(dropout=0.0), "Z3": dict(wd=0.0), "Z4": dict(ls=0.0), "Z5": {},
+               "Z6": dict(exponent=0.0), "Z7": dict(exponent=1.0), "Z8": dict(dropout=0.0, wd=0.0, ls=0.0)}
+    for name, change in changes.items():
+        assert mv.arm_recipe(RECIPES["e7"], mv.ARMS[name]) == dict(RECIPES["e7"], **change), name
+    assert mv.ARMS["Z4"].families == ("e7", "gate") and all(RECIPES[f]["ls"] == 0 for f in ("e8", "e8gate"))
+    assert [n for n, a in mv.ARMS.items() if not a.augment] == ["Z1", "Z8"]
+    assert [n for n, a in mv.ARMS.items() if not a.early_stop] == ["Z5", "Z8"]
+
+    rng = np.random.default_rng(0)
+    X = torch.as_tensor(rng.poisson(3, (240, 30)), dtype=torch.float32)
+    y, codes = rng.integers(0, 3, 240), rng.integers(0, 4, 240)
+    train, ckpt = np.arange(160), np.arange(160, 240)
+    recipe = dict(RECIPES["e7"], epochs=6)
+    calls = []
+    original = mv.augment
+    monkeypatch.setattr(mv, "augment", lambda x: calls.append(len(x)) or original(x))
+    fit = (X, y, codes, codes.astype(str), train, ckpt, 3, 7)
+    mv.VariantTrainer(recipe, mv.ARMS["Z1"], "e7").fit(*fit)
+    assert calls == []
+    mv.VariantTrainer(recipe, mv.ARMS["B0"], "e7").fit(*fit)
+    assert calls
+
+    def no_scoring(*args):
+        raise AssertionError("Z5 scored a checkpoint")
+
+    monkeypatch.setattr(mlp_members, "selection_score", no_scoring)
+    _, epoch = mv.VariantTrainer(mv.arm_recipe(recipe, mv.ARMS["Z5"]), mv.ARMS["Z5"], "e7").fit(*fit)
+    assert epoch == 6
+
+
 @pytest.mark.slow
 def test_s2_layout_and_record(b0):
     assert _prediction_files(b0 / "S2") == _prediction_files(b0 / "B0")
@@ -771,7 +809,8 @@ def test_s2_layout_and_record(b0):
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize("arm", ["S1", "M1", "M2", "T1", "X1", "K1", "K2", "A1", "A2", "O1", "O2", "G1"])
+@pytest.mark.parametrize("arm", ["S1", "M1", "M2", "T1", "X1", "K1", "K2", "A1", "A2", "O1", "O2", "G1",
+                                 "Z1", "Z2", "Z3", "Z4", "Z5", "Z6", "Z7", "Z8"])
 def test_every_arm_trains_and_differs_from_b0(arm, smoke_runs, toy_contract, tmp_path, b0):
     from rarebit.member_variants import ARMS, train_variant
 
@@ -792,6 +831,14 @@ def test_every_arm_trains_and_differs_from_b0(arm, smoke_runs, toy_contract, tmp
         assert [g["family"] for g in rec["generative_fits"]] == ["former", "raw"]
         assert len(rec["feature_weight_share"]) == 2 and all(0 < s < 1 for s in rec["feature_weight_share"])
         assert rec["generative_seconds"] >= 0
+    if arm.startswith("Z"):  # the knockout's recipe is recorded with its fits
+        from rarebit.member_variants import arm_recipe
+        from rarebit.mlp_members import RECIPES
+
+        assert rec["recipe"] == arm_recipe(RECIPES[fams[0]], ARMS[arm])
+        assert (rec["augment"], rec["early_stop"]) == (ARMS[arm].augment, ARMS[arm].early_stop)
+        if not ARMS[arm].early_stop:
+            assert rec["best_epochs"] == [rec["recipe"]["epochs"]] * 2
     if arm not in ("X1", "K2"):  # the option changes the member (K2 keeps every gene of the 100-gene toy panel)
         rel = f"fold_00/{fams[0]}/seed_1/final/predictions.npz"
         assert not np.array_equal(np.load(tmp_path / arm / rel)["probability"],

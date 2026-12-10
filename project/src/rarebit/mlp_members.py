@@ -121,12 +121,15 @@ class Trainer:
 
     member_variants.VariantTrainer overrides the hooks for its arms: network; start (once the network is built,
     before the optimizer); inputs (extra network inputs for the training batch b, made before b is augmented; may
-    set the learning rate for optimizer step number step); stepped (after each optimizer step); scored (the network
-    a checkpoint scores and keeps); predict (the checkpoint cells' probabilities).
+    set the learning rate for optimizer step number step); augment (the training batch's counts); stepped (after
+    each optimizer step); scored (the network a checkpoint scores and keeps); predict (the checkpoint cells'
+    probabilities). With early_stop False, no checkpoint is scored: fit trains every epoch of the recipe and keeps
+    the last epoch's network.
     """
 
     lr = 1e-3  # AdamW learning rate
     gate_l1 = GATE_L1  # weight of the mean gate value in the loss
+    early_stop = True  # pick the checkpoint on the checkpoint donors (False: the last epoch, arms Z5 and Z8)
 
     def __init__(self, recipe):
         self.recipe = recipe
@@ -136,6 +139,9 @@ class Trainer:
 
     def start(self, model, X, train):
         pass
+
+    def augment(self, x):
+        return augment(x)
 
     def inputs(self, model, X, b, opt, step):
         return {}
@@ -169,7 +175,7 @@ class Trainer:
             for s in range(0, len(draw), recipe["batch"]):
                 b = draw[s:s + recipe["batch"]]
                 extra = self.inputs(model, X, b, opt, step)
-                out, g = model(augment(X[b]), return_gate=True, **extra)
+                out, g = model(self.augment(X[b]), return_gate=True, **extra)
                 loss = F.cross_entropy(out, yt[b], label_smoothing=recipe["ls"])
                 if g is not None:
                     loss = loss + self.gate_l1 * g.mean()
@@ -179,7 +185,7 @@ class Trainer:
                 opt.step()
                 step += 1
                 self.stepped(model)
-            if epoch + 1 < recipe["min_epochs"]:
+            if epoch + 1 < recipe["min_epochs"] or not self.early_stop:
                 continue
             scored = self.scored(model, step)
             score = selection_score(self.predict(scored, X, ckpt, seed), y[ckpt], donors[ckpt])
@@ -190,6 +196,9 @@ class Trainer:
                 stale += 1
                 if stale >= recipe["patience"]:
                     break
+        if not self.early_stop:  # no checkpoint selection: the network after the last epoch
+            best_epoch = recipe["epochs"]
+            best_state = {n: v.detach().clone() for n, v in self.scored(model, step).state_dict().items()}
         model.load_state_dict(best_state)
         return model, best_epoch
 

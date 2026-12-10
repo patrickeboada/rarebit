@@ -17,6 +17,10 @@ trainer reproduces mlp_members.train_members file for file. A sample is a donor,
   retrain_head) or given unit-length class weights and no bias (R2, normalized_head).
 - G1, generative features: each cell's latent mean and log reconstruction residual from the run's own former and
   raw fits, added to the input after the gene gate (generative_features).
+- Z1 to Z8, knockouts of the recipe (which part keeps the members accurate under wrong training labels): Z1 no count
+  augmentation; Z2 dropout 0; Z3 weight decay 0; Z4 label smoothing 0 (e7 and gate, the families that have it); Z5
+  no early stopping (every epoch, the last epoch's network); Z6 unbalanced sampling (exponent 0); Z7 fully balanced
+  sampling (exponent 1); Z8 Z1 to Z5 together, in all four families.
 
 S1, M1, M2 and T1 also use cells without their labels. On the fit's own side (M1 and M2: the training and checkpoint
 donors' cells; S1 and T1: the samples of the training and checkpoint cells) they never use a cell of the run's withheld
@@ -75,6 +79,23 @@ class Arm:
     ema: float = 0.0  # O1
     cosine: bool = False  # O2
     generative: bool = False  # G1
+    # Z arms: recipe values in place of the family's (None keeps them), count augmentation and early stopping
+    dropout: float | None = None  # Z2, Z8
+    weight_decay: float | None = None  # Z3, Z8
+    label_smoothing: float | None = None  # Z4, Z8
+    exponent: float | None = None  # Z6, Z7: the sampler's exponent
+    augment: bool = True  # Z1, Z8
+    early_stop: bool = True  # Z5, Z8
+
+
+# the recipe keys a Z arm's fields replace
+RECIPE_OVERRIDES = {"dropout": "dropout", "weight_decay": "wd", "label_smoothing": "ls", "exponent": "exponent"}
+
+
+def arm_recipe(recipe, arm):
+    """The family's recipe with the arm's replacements (the same dict when the arm replaces nothing)."""
+    changed = {key: getattr(arm, field) for field, key in RECIPE_OVERRIDES.items() if getattr(arm, field) is not None}
+    return dict(recipe, **changed) if changed else recipe
 
 
 ARMS = {
@@ -91,6 +112,14 @@ ARMS = {
     "O1": Arm("O1", ema=0.99),
     "O2": Arm("O2", cosine=True),
     "G1": Arm("G1", generative=True),
+    "Z1": Arm("Z1", augment=False),
+    "Z2": Arm("Z2", dropout=0.0),
+    "Z3": Arm("Z3", weight_decay=0.0),
+    "Z4": Arm("Z4", families=("e7", "gate"), label_smoothing=0.0),
+    "Z5": Arm("Z5", early_stop=False),
+    "Z6": Arm("Z6", exponent=0.0),
+    "Z7": Arm("Z7", exponent=1.0),
+    "Z8": Arm("Z8", augment=False, dropout=0.0, weight_decay=0.0, label_smoothing=0.0, early_stop=False),
 }
 
 
@@ -438,6 +467,7 @@ class VariantTrainer(Trainer):
         self.shift, self.samples, self.pools, self.pre_rows, self.gen = shift, samples, pools, pre_rows, gen
         self.lr = 3e-4 if self.gtx else 1e-3
         self.gate_l1 = arm.gate_l1
+        self.early_stop = arm.early_stop
         self.chunk = GTX_CHUNK if self.gtx else PREDICT_BATCH
         self.scheduled = self.gtx or arm.cosine
 
@@ -453,6 +483,9 @@ class VariantTrainer(Trainer):
         self.steps_per_epoch = math.ceil(len(train) / self.recipe["batch"])
         self.shadow = {n: torch.zeros_like(p) for n, p in model.named_parameters()} if self.arm.ema else None
         self.averaged = copy.deepcopy(model) if self.arm.ema else None
+
+    def augment(self, x):
+        return augment(x) if self.arm.augment else x
 
     def inputs(self, model, X, b, opt, step):
         if self.scheduled:
@@ -620,7 +653,7 @@ def train_variant(contract, run_dir, output_dir, arm="B0", *, families: Sequence
             for fam in pending:
                 t0, epochs, shares = time.time(), [], []
                 rb_seconds, rb_losses, rb_norms = 0.0, [], []
-                recipe = GTX_RECIPE if fam == GTX else RECIPES[fam]
+                recipe = arm_recipe(GTX_RECIPE if fam == GTX else RECIPES[fam], arm)
                 trainer = VariantTrainer(recipe, arm, fam, shift=shift, samples=samples, pools=pools,
                                          pre_rows=pre_rows, gen=gen)
                 for seed in seeds:
@@ -647,6 +680,8 @@ def train_variant(contract, run_dir, output_dir, arm="B0", *, families: Sequence
                 record = dict(m.record(fam, seeds, epochs, time.time() - t0 - rb_seconds), **runtime(dev))
                 if arm.name != "B0":
                     record.update(arm=arm.name, n_pretrain=int(len(pre_rows)) if pre_rows is not None else 0)
+                if arm.name.startswith("Z"):  # the recipe the knockout trained with
+                    record.update(recipe=recipe, augment=arm.augment, early_stop=arm.early_stop)
                 if gen is not None:  # generative_seconds: once per fit, shared by the families of that fit
                     record.update(n_generative=int(gen.shape[1]), generative_fits=gen_used,
                                   feature_weight_share=shares, generative_seconds=gen_seconds)
